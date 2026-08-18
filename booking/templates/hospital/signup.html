@@ -1,0 +1,372 @@
+{% extends "hospital/base.html" %}
+{% load static %}
+
+{% block title %}Sign Up — CarePlus Medical{% endblock %}
+
+{% block content %}
+
+<div class="container cp-shell cp-auth-wrap">
+  <div class="row justify-content-center w-100">
+    <div class="col-xl-9">
+      <div class="cp-auth-card row g-0">
+
+        <!-- Side panel -->
+        <div class="col-lg-5 d-none d-lg-block">
+          <div class="cp-auth-side">
+
+            <div>
+              <i class="bi bi-heart-pulse" style="font-size:2.2rem;"></i>
+
+              <h3 class="text-white mt-4 mb-3">
+                Join CarePlus
+              </h3>
+
+              <p style="opacity:0.9;">
+                Create a free account to book appointments faster
+                and keep all your care in one place.
+              </p>
+            </div>
+
+            <ul class="list-unstyled small d-grid gap-3 mt-4"
+                style="opacity:0.95; position:relative; z-index:1;">
+
+              <li>
+                <i class="bi bi-check-circle me-2"></i>
+                Faster checkout at booking
+              </li>
+
+              <li>
+                <i class="bi bi-check-circle me-2"></i>
+                Appointment reminders
+              </li>
+
+              <li>
+                <i class="bi bi-check-circle me-2"></i>
+                Secure records in one place
+              </li>
+
+            </ul>
+
+          </div>
+        </div>
+
+        <!-- Signup Form -->
+        <div class="col-lg-7">
+          <div class="cp-auth-form">
+
+            <h3 class="mb-1">
+              Create Account
+            </h3>
+
+            <p class="text-muted-cp mb-4">
+              It only takes a minute to get started.
+            </p>
+
+            <!-- Messages -->
+            {% if messages %}
+              {% for message in messages %}
+                <div class="alert
+                  {% if message.tags == 'error' %}
+                    alert-danger
+                  {% else %}
+                    alert-{{ message.tags }}
+                  {% endif %}
+                  alert-dismissible fade show"
+                  role="alert">
+
+                  {{ message }}
+
+                  <button type="button"
+                          class="btn-close"
+                          data-bs-dismiss="alert">
+                  </button>
+
+                </div>
+              {% endfor %}
+            {% endif %}
+
+            <!-- Signup Form -->
+            <form method="POST"
+                  action="{% url 'signup' %}"
+                  class="needs-validation"
+                  novalidate>
+
+              {% csrf_token %}
+
+              <div class="row g-3">
+
+                <!-- First Name -->
+                <div class="col-md-6">
+
+                  <label for="signupFirst"
+                         class="form-label">
+                    First name
+                  </label>
+
+                  <input type="text"
+                         name="first_name"
+                         class="form-control"
+                         id="signupFirst"
+                         placeholder="Jordan"
+                         required>
+
+                  <div class="invalid-feedback">
+                    Please enter your first name.
+                  </div>
+
+                </div>
+
+                <!-- Last Name -->
+                <div class="col-md-6">
+
+                  <label for="signupLast"
+                         class="form-label">
+                    Last name
+                  </label>
+
+                  <input type="text"
+                         name="last_name"
+                         class="form-control"
+                         id="signupLast"
+                         placeholder="Smith"
+                         required>
+
+                  <div class="invalid-feedback">
+                    Please enter your last name.
+                  </div>
+
+                </div>
+
+                <!-- Username -->
+                <div class="col-12">
+
+                  <label for="signupUsername"
+                         class="form-label">
+                    Username
+                  </label>
+
+                  <div class="cp-input-icon-wrap">
+
+                    <i class="bi bi-person-fill"></i>
+
+                    <input type="text"
+                           name="username"
+                           class="form-control"
+                           id="signupUsername"
+                           placeholder="Choose a username"
+                           required>
+
+                  </div>
+
+                  <div class="invalid-feedback">
+                    Please choose a username.
+                  </div>
+
+                </div>
+
+                <!-- Email -->
+                <div class="col-12">
+
+                  <label for="signupEmail"
+                         class="form-label">
+                    Email address
+                  </label>
+
+                  <div class="cp-input-icon-wrap">
+
+                    <i class="bi bi-envelope"></i>
+
+                    <input type="email"
+                           name="email"
+                           class="form-control"
+                           id="signupEmail"
+                           placeholder="you@example.com"
+                           required>
+
+                  </div>
+
+                  <div class="invalid-feedback">
+                    Please enter a valid email address.
+                  </div>
+
+                </div>
+
+                <!-- Phone -->
+                <div class="col-12">
+
+                  <label for="signupPhone"
+                         class="form-label">
+                    Phone number
+                  </label>
+
+                  <div class="cp-input-icon-wrap">
+
+                    <i class="bi bi-telephone"></i>
+
+                    <input type="tel"
+                           name="phone"
+                           class="form-control"
+                           id="signupPhone"
+                           placeholder="(555) 019-2834"
+                           required>
+
+                  </div>
+
+                  <div class="invalid-feedback">
+                    Please enter a phone number.
+                  </div>
+
+                </div>
+
+                <!-- Password -->
+                <div class="col-12">
+
+                  <label for="signupPassword"
+                         class="form-label">
+                    Password
+                  </label>
+
+                  <div class="cp-input-icon-wrap position-relative">
+
+                    <i class="bi bi-lock"></i>
+
+                    <input type="password"
+                           name="password"
+                           class="form-control"
+                           id="signupPassword"
+                           placeholder="At least 6 characters"
+                           minlength="6"
+                           required
+                           style="padding-right:2.6rem;">
+
+                    <button type="button"
+                            class="btn btn-sm position-absolute top-50 end-0 translate-middle-y me-1 border-0 bg-transparent cp-toggle-pass"
+                            data-target="#signupPassword"
+                            aria-label="Show password">
+
+                      <i class="bi bi-eye text-muted-cp"></i>
+
+                    </button>
+
+                  </div>
+
+                  <div class="invalid-feedback">
+                    Password must be at least 6 characters.
+                  </div>
+
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="col-12">
+
+                  <label for="signupConfirm"
+                         class="form-label">
+                    Confirm password
+                  </label>
+
+                  <div class="cp-input-icon-wrap">
+
+                    <i class="bi bi-lock-fill"></i>
+
+                    <input type="password"
+                           name="confirm_password"
+                           class="form-control"
+                           id="signupConfirm"
+                           placeholder="Re-enter password"
+                           minlength="6"
+                           required>
+
+                  </div>
+
+                  <div class="invalid-feedback">
+                    Please confirm your password.
+                  </div>
+
+                </div>
+
+              </div>
+
+              <!-- Terms -->
+              <div class="form-check mt-3 mb-4">
+
+                <input class="form-check-input"
+                       type="checkbox"
+                       id="signupTerms"
+                       required>
+
+                <label class="form-check-label small text-muted-cp"
+                       for="signupTerms">
+
+                  I agree to the
+                  <a href="#" class="text-teal">
+                    Terms of Service
+                  </a>
+                  and
+                  <a href="#" class="text-teal">
+                    Privacy Policy
+                  </a>.
+
+                </label>
+
+                <div class="invalid-feedback">
+                  You must agree before creating an account.
+                </div>
+
+              </div>
+
+              <!-- Create Account -->
+              <button type="submit"
+                      class="btn btn-cp-primary w-100 py-2 mb-3">
+
+                Create Account
+
+              </button>
+
+              <!-- Divider -->
+              <div class="d-flex align-items-center gap-3 my-3">
+
+                <hr class="flex-grow-1">
+
+                <span class="small text-muted-cp">
+                  or
+                </span>
+
+                <hr class="flex-grow-1">
+
+              </div>
+
+              <!-- Google -->
+              <button type="button"
+                      class="btn btn-outline-secondary w-100 py-2 d-flex align-items-center justify-content-center gap-2">
+
+                <i class="bi bi-google"></i>
+
+                Sign up with Google
+
+              </button>
+
+              <!-- Login -->
+              <p class="text-center small text-muted-cp mt-4 mb-0">
+
+                Already have an account?
+
+                <a href="{% url 'login' %}"
+                   class="text-teal fw-semibold">
+
+                  Log in
+
+                </a>
+
+              </p>
+
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

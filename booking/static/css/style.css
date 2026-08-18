@@ -1,0 +1,1249 @@
+/* ==========================================================================
+   CarePlus Medical — Shared Styles
+   ========================================================================== */
+
+:root {
+  --cp-teal-50: #eaf7f8;
+  --cp-teal-100: #d3eef0;
+  --cp-teal-200: #aee0e3;
+  --cp-teal-300: #7fcdd2;
+  --cp-teal-400: #4fb3ba;
+  --cp-teal-500: #34969f;
+  --cp-teal-600: #287981;
+  --cp-teal-700: #205f66;
+
+  --cp-navy-900: #142433;
+  --cp-navy-700: #2c3e4d;
+  --cp-slate-500: #6b7d87;
+
+  --cp-white: #ffffff;
+
+  --cp-bg-grad: linear-gradient(
+    180deg,
+    #bfe9ec 0%,
+    #dff3f4 45%,
+    #f3fbfb 100%
+  );
+
+  --cp-radius-lg: 28px;
+  --cp-radius-md: 18px;
+  --cp-radius-sm: 12px;
+
+  --cp-shadow-soft: 0 20px 45px -20px rgba(20, 64, 71, 0.35);
+  --cp-shadow-card: 0 10px 30px -12px rgba(20, 64, 71, 0.18);
+}
+
+
+/* ==========================================================================
+   GLOBAL
+   ========================================================================== */
+
+* {
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--cp-navy-700);
+  background: var(--cp-bg-grad);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.display-font {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  color: var(--cp-navy-900);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+a {
+  text-decoration: none;
+}
+
+.text-muted-cp {
+  color: var(--cp-slate-500) !important;
+}
+
+.text-teal {
+  color: var(--cp-teal-500) !important;
+}
+
+.bg-teal {
+  background-color: var(--cp-teal-500) !important;
+}
+
+.cp-shell {
+  max-width: 1280px;
+}
+
+section {
+  padding: 4.5rem 0;
+}
+
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+
+.btn-cp-primary {
+  background: linear-gradient(
+    135deg,
+    var(--cp-teal-400),
+    var(--cp-teal-600)
+  );
+
+  border: none;
+  color: #fff;
+  font-weight: 600;
+
+  padding: 0.65rem 1.6rem;
+  border-radius: 999px;
+
+  box-shadow: 0 10px 20px -8px rgba(40, 121, 129, 0.55);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.btn-cp-primary:hover,
+.btn-cp-primary:focus {
+  color: #fff;
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+
+  box-shadow: 0 14px 26px -8px rgba(40, 121, 129, 0.6);
+}
+
+.btn-cp-outline {
+  border: 1.5px solid var(--cp-teal-400);
+  color: var(--cp-teal-600);
+
+  font-weight: 600;
+
+  padding: 0.6rem 1.5rem;
+  border-radius: 999px;
+
+  background: transparent;
+
+  transition: all 0.2s ease;
+}
+
+.btn-cp-outline:hover {
+  background: var(--cp-teal-500);
+  color: #fff;
+  border-color: var(--cp-teal-500);
+}
+
+
+/* ==========================================================================
+   ACCESSIBILITY / FOCUS
+   ========================================================================== */
+
+a:focus-visible,
+button:focus-visible,
+.form-control:focus,
+.form-select:focus {
+  outline: 3px solid var(--cp-teal-300);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+
+/* ==========================================================================
+   NAVBAR
+   ========================================================================== */
+
+/*
+   IMPORTANT:
+   The wrapper is sticky rather than the navbar itself.
+   This works with the current base.html structure.
+*/
+
+.cp-navbar-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+
+  width: 100%;
+
+  /*
+   Do NOT use overflow:hidden here.
+   It would interfere with the user dropdown.
+  */
+  overflow: visible;
+}
+
+.cp-navbar {
+  position: relative;
+  z-index: 10000;
+
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border-radius: 999px;
+
+  padding: 0.55rem 0.6rem 0.55rem 1.1rem;
+
+  box-shadow: var(--cp-shadow-card);
+
+  overflow: visible !important;
+}
+
+.cp-navbar .container-fluid {
+  overflow: visible !important;
+}
+
+.cp-navbar .navbar-collapse {
+  overflow: visible !important;
+}
+
+.cp-navbar .navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.cp-logo-mark {
+  width: 38px;
+  height: 38px;
+
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    var(--cp-teal-300),
+    var(--cp-teal-600)
+  );
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #fff;
+  font-size: 1.15rem;
+
+  flex-shrink: 0;
+}
+
+.cp-brand-text {
+  line-height: 1.05;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.cp-brand-text .cp-brand-top,
+.cp-brand-text .cp-brand-bottom {
+  font-size: 0.78rem;
+  font-weight: 800;
+
+  letter-spacing: 0.04em;
+
+  color: var(--cp-navy-900);
+
+  text-transform: uppercase;
+
+  display: block;
+}
+
+.cp-navbar .nav-link {
+  color: var(--cp-navy-700);
+
+  font-weight: 600;
+  font-size: 0.95rem;
+
+  padding: 0.5rem 0.9rem !important;
+
+  transition: color 0.2s ease;
+}
+
+.cp-navbar .nav-link.active {
+  color: var(--cp-teal-500);
+}
+
+.cp-navbar .nav-link:hover {
+  color: var(--cp-teal-500);
+}
+
+
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+
+.cp-hero {
+  position: relative;
+
+  border-radius: var(--cp-radius-lg);
+
+  overflow: hidden;
+
+  background: linear-gradient(
+    120deg,
+    #dff4f5 0%,
+    #bfe7ea 55%,
+    #a9dde1 100%
+  );
+
+  box-shadow: var(--cp-shadow-soft);
+}
+
+.cp-hero-img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: top center;
+}
+
+.cp-hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.cp-hero-copy h1 {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.08;
+}
+
+.cp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 0.4rem;
+
+  background: rgba(255, 255, 255, 0.6);
+
+  color: var(--cp-teal-700);
+
+  font-weight: 700;
+  font-size: 0.78rem;
+
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  padding: 0.35rem 0.9rem;
+
+  border-radius: 999px;
+
+  margin-bottom: 1rem;
+}
+
+
+/* ==========================================================================
+   BOOKING BAR
+   ========================================================================== */
+
+.cp-booking-bar {
+  background: rgba(255, 255, 255, 0.92);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  border-radius: var(--cp-radius-md);
+
+  padding: 1.1rem 1.25rem;
+
+  box-shadow: var(--cp-shadow-card);
+}
+
+.cp-booking-bar label {
+  font-size: 0.75rem;
+
+  font-weight: 700;
+
+  color: var(--cp-slate-500);
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.03em;
+
+  margin-bottom: 0.25rem;
+}
+
+.cp-booking-bar .form-select,
+.cp-booking-bar .form-control {
+  border-radius: 12px;
+
+  border: 1px solid #e1edee;
+
+  background-color: #f6fbfb;
+
+  padding: 0.6rem 0.85rem;
+
+  font-size: 0.92rem;
+}
+
+
+/* ==========================================================================
+   SECTION HEADINGS
+   ========================================================================== */
+
+.cp-section-eyebrow {
+  color: var(--cp-teal-500);
+
+  font-weight: 700;
+  font-size: 0.8rem;
+
+  letter-spacing: 0.08em;
+
+  text-transform: uppercase;
+}
+
+.cp-section-title {
+  font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+}
+
+
+/* ==========================================================================
+   DEPARTMENT CARDS
+   ========================================================================== */
+
+.cp-dept-card {
+  background: #fff;
+
+  border-radius: var(--cp-radius-md);
+
+  padding: 2rem 1.25rem;
+
+  text-align: center;
+
+  box-shadow: var(--cp-shadow-card);
+
+  height: 100%;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.cp-dept-card:hover {
+  transform: translateY(-6px);
+
+  box-shadow: 0 20px 40px -16px rgba(20, 64, 71, 0.3);
+}
+
+.cp-dept-icon {
+  width: 76px;
+  height: 76px;
+
+  margin: 0 auto 1.1rem;
+
+  border-radius: 20px;
+
+  background: linear-gradient(
+    160deg,
+    var(--cp-teal-100),
+    var(--cp-teal-200)
+  );
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 2rem;
+
+  color: var(--cp-teal-600);
+}
+
+.cp-dept-card h5 {
+  font-size: 1.05rem;
+  margin-bottom: 0;
+}
+
+
+/* ==========================================================================
+   SERVICE CARDS
+   ========================================================================== */
+
+.cp-service-card {
+  background: #fff;
+
+  border-radius: var(--cp-radius-md);
+
+  overflow: hidden;
+
+  box-shadow: var(--cp-shadow-card);
+
+  height: 100%;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.cp-service-card:hover {
+  transform: translateY(-6px);
+
+  box-shadow: 0 20px 40px -16px rgba(20, 64, 71, 0.3);
+}
+
+.cp-service-card img {
+  width: 100%;
+  height: 190px;
+
+  object-fit: cover;
+}
+
+.cp-service-card .cp-service-body {
+  padding: 1.25rem 1.35rem 1.5rem;
+}
+
+.cp-service-card h5 {
+  font-size: 1.05rem;
+}
+
+.cp-service-card p {
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+
+/* ==========================================================================
+   DOCTOR CARDS
+   ========================================================================== */
+
+.cp-doctor-card {
+  background: #fff;
+
+  border-radius: var(--cp-radius-md);
+
+  overflow: hidden;
+
+  box-shadow: var(--cp-shadow-card);
+
+  height: 100%;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.cp-doctor-card:hover {
+  transform: translateY(-6px);
+}
+
+.cp-doctor-card img {
+  width: 100%;
+  height: 230px;
+
+  object-fit: cover;
+}
+
+.cp-doctor-card .cp-doctor-body {
+  padding: 1.1rem 1.25rem 1.4rem;
+}
+
+.cp-doctor-card .cp-doctor-tag {
+  display: inline-block;
+
+  background: var(--cp-teal-50);
+
+  color: var(--cp-teal-600);
+
+  font-size: 0.72rem;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.04em;
+
+  padding: 0.25rem 0.65rem;
+
+  border-radius: 999px;
+
+  margin-bottom: 0.5rem;
+}
+
+
+/* ==========================================================================
+   STAT CARDS
+   ========================================================================== */
+
+.cp-stat-card {
+  background: #fff;
+
+  border-radius: var(--cp-radius-md);
+
+  padding: 1.5rem;
+
+  box-shadow: var(--cp-shadow-card);
+
+  text-align: center;
+}
+
+.cp-stat-card .cp-stat-num {
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+  font-weight: 800;
+
+  font-size: 2rem;
+
+  color: var(--cp-teal-600);
+}
+
+
+/* ==========================================================================
+   AUTH — LOGIN / SIGNUP
+   ========================================================================== */
+
+.cp-auth-wrap {
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+
+  padding: 2rem 0;
+}
+
+.cp-auth-card {
+  background: #fff;
+
+  border-radius: var(--cp-radius-lg);
+
+  box-shadow: var(--cp-shadow-soft);
+
+  overflow: hidden;
+}
+
+.cp-auth-side {
+  background: linear-gradient(
+    160deg,
+    var(--cp-teal-400),
+    var(--cp-teal-700)
+  );
+
+  color: #fff;
+
+  padding: 3rem 2.5rem;
+
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+.cp-auth-side::after {
+  content: "";
+
+  position: absolute;
+
+  width: 260px;
+  height: 260px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  right: -80px;
+  bottom: -100px;
+}
+
+.cp-auth-form {
+  padding: 3rem 2.75rem;
+}
+
+.cp-auth-form .form-label {
+  font-weight: 600;
+
+  color: var(--cp-navy-700);
+
+  font-size: 0.9rem;
+}
+
+.cp-auth-form .form-control,
+.cp-auth-form .form-select {
+  border-radius: 12px;
+
+  border: 1px solid #e1edee;
+
+  padding: 0.65rem 0.9rem;
+
+  background-color: #f6fbfb;
+}
+
+.cp-input-icon-wrap {
+  position: relative;
+}
+
+.cp-input-icon-wrap i {
+  position: absolute;
+
+  left: 0.9rem;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  color: var(--cp-teal-500);
+}
+
+.cp-input-icon-wrap .form-control {
+  padding-left: 2.4rem;
+}
+
+
+/* ==========================================================================
+   BOOKING PAGE
+   ========================================================================== */
+
+.cp-booking-hero {
+  border-radius: var(--cp-radius-lg);
+
+  background: linear-gradient(
+    120deg,
+    var(--cp-teal-400),
+    var(--cp-teal-700)
+  );
+
+  color: #fff;
+
+  padding: 3rem 2.5rem;
+
+  box-shadow: var(--cp-shadow-soft);
+}
+
+.cp-booking-form-card {
+  background: #fff;
+
+  border-radius: var(--cp-radius-lg);
+
+  box-shadow: var(--cp-shadow-soft);
+
+  padding: 2.25rem;
+}
+
+.cp-step-badge {
+  width: 34px;
+  height: 34px;
+
+  border-radius: 50%;
+
+  background: var(--cp-teal-50);
+
+  color: var(--cp-teal-600);
+
+  font-weight: 700;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  margin-right: 0.6rem;
+
+  flex-shrink: 0;
+}
+
+.cp-summary-card {
+  background: #fff;
+
+  border-radius: var(--cp-radius-lg);
+
+  box-shadow: var(--cp-shadow-card);
+
+  padding: 1.75rem;
+
+  position: sticky;
+
+  top: 1.5rem;
+}
+
+.cp-summary-row {
+  display: flex;
+
+  justify-content: space-between;
+
+  padding: 0.55rem 0;
+
+  border-bottom: 1px dashed #e1edee;
+
+  font-size: 0.92rem;
+}
+
+.cp-summary-row:last-child {
+  border-bottom: none;
+}
+
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+.cp-footer {
+  background: var(--cp-navy-900);
+
+  color: rgba(255, 255, 255, 0.75);
+
+  border-radius: var(--cp-radius-lg) var(--cp-radius-lg) 0 0;
+
+  margin-top: 4rem;
+}
+
+.cp-footer h6 {
+  color: #fff;
+
+  font-weight: 700;
+
+  margin-bottom: 1rem;
+}
+
+.cp-footer a {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.cp-footer a:hover {
+  color: var(--cp-teal-300);
+}
+
+.cp-footer .cp-social {
+  width: 38px;
+  height: 38px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  margin-right: 0.5rem;
+
+  color: #fff;
+
+  transition: background 0.2s ease;
+}
+
+.cp-footer .cp-social:hover {
+  background: var(--cp-teal-500);
+}
+
+
+/* ==========================================================================
+   USER BADGE
+   ========================================================================== */
+
+.cp-user-badge {
+  display: flex;
+
+  align-items: center;
+
+  gap: 0.55rem;
+
+  padding: 0.55rem 1rem;
+
+  background: #f4fbfb;
+
+  border: 1px solid rgba(0, 150, 136, 0.18);
+
+  border-radius: 999px;
+
+  color: #0f766e;
+
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  transition: 0.25s ease;
+}
+
+.cp-user-badge:hover {
+  background: #e8f8f7;
+
+  transform: translateY(-1px);
+}
+
+.cp-user-badge i {
+  font-size: 1.2rem;
+
+  color: #009688;
+}
+
+
+/* ==========================================================================
+   USER AVATAR + DROPDOWN
+   ========================================================================== */
+
+.cp-user-dropdown {
+  position: relative;
+
+  margin-left: 0.15rem;
+
+  z-index: 10001;
+}
+
+.cp-user-avatar {
+  width: 42px;
+  height: 42px;
+
+  border: 2px solid var(--cp-teal-400);
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    var(--cp-teal-300),
+    var(--cp-teal-600)
+  );
+
+  color: #fff;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+  font-size: 0.9rem;
+
+  font-weight: 800;
+
+  cursor: pointer;
+
+  box-shadow: 0 6px 16px -8px rgba(40, 121, 129, 0.6);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.cp-user-avatar:hover {
+  transform: translateY(-2px);
+
+  filter: brightness(1.05);
+
+  box-shadow: 0 10px 22px -8px rgba(40, 121, 129, 0.65);
+}
+
+.cp-user-avatar:focus {
+  outline: 3px solid var(--cp-teal-200);
+
+  outline-offset: 2px;
+}
+
+
+/* Dropdown container */
+
+.cp-user-menu {
+  position: absolute !important;
+
+  z-index: 10002 !important;
+
+  min-width: 235px;
+
+  margin-top: 0.7rem !important;
+
+  padding: 0.55rem;
+
+  border: 1px solid rgba(79, 179, 186, 0.18);
+
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.97);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow:
+    0 18px 45px -18px rgba(20, 64, 71, 0.35);
+}
+
+
+/* User information */
+
+.cp-user-menu-header {
+  display: flex;
+
+  align-items: center;
+
+  gap: 0.75rem;
+
+  padding: 0.7rem 0.65rem;
+}
+
+.cp-user-menu-avatar {
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: var(--cp-teal-50);
+
+  color: var(--cp-teal-600);
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  font-weight: 800;
+
+  font-size: 0.85rem;
+}
+
+.cp-user-menu-header strong {
+  display: block;
+
+  color: var(--cp-navy-900);
+
+  font-size: 0.88rem;
+}
+
+.cp-user-menu-header small {
+  display: block;
+
+  margin-top: 0.15rem;
+
+  color: var(--cp-slate-500);
+
+  font-size: 0.72rem;
+
+  max-width: 145px;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+
+/* Dropdown links */
+
+.cp-dropdown-item {
+  display: flex;
+
+  align-items: center;
+
+  gap: 0.7rem;
+
+  padding: 0.65rem 0.75rem;
+
+  border-radius: 10px;
+
+  color: var(--cp-navy-700);
+
+  font-size: 0.88rem;
+
+  font-weight: 600;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.cp-dropdown-item i {
+  width: 20px;
+
+  color: var(--cp-teal-500);
+
+  font-size: 1rem;
+}
+
+.cp-dropdown-item:hover {
+  background: var(--cp-teal-50);
+
+  color: var(--cp-teal-700);
+
+  transform: translateX(2px);
+}
+
+.cp-dropdown-item:hover i {
+  color: var(--cp-teal-600);
+}
+
+
+/* Logout */
+
+.cp-logout-item {
+  width: 100%;
+
+  border: none;
+
+  background: transparent;
+
+  text-align: left;
+}
+
+.cp-logout-item i {
+  color: #b42318;
+}
+
+.cp-logout-item:hover {
+  background: #fff1f1;
+
+  color: #b42318;
+}
+
+.cp-logout-item:hover i {
+  color: #b42318;
+}
+
+
+/* Dropdown divider */
+
+.cp-user-menu .dropdown-divider {
+  margin: 0.35rem 0;
+
+  border-color: #e5eeee;
+}
+
+
+/* ==========================================================================
+   NAVBAR DROPDOWN / OVERFLOW FIX
+   ========================================================================== */
+
+.cp-navbar-wrapper,
+.cp-navbar,
+.cp-navbar .container-fluid,
+.cp-navbar .navbar-collapse {
+  overflow: visible !important;
+}
+
+
+/* ==========================================================================
+   SCROLL OFFSET
+   ========================================================================== */
+
+#services,
+#departments,
+#doctors {
+  scroll-margin-top: 100px;
+}
+
+
+/* ==========================================================================
+   MY APPOINTMENTS
+   ========================================================================== */
+
+.cp-icon {
+  color: #0f766e;
+
+  font-size: 1.05rem;
+
+  margin-right: 0.55rem;
+}
+
+.cp-card {
+  border: none;
+
+  border-radius: 18px;
+
+  box-shadow: 0 10px 30px rgba(15, 118, 110, 0.08);
+
+  transition: 0.3s ease;
+}
+
+.cp-card:hover {
+  transform: translateY(-4px);
+
+  box-shadow: 0 16px 40px rgba(15, 118, 110, 0.15);
+}
+
+.cp-badge {
+  display: inline-block;
+
+  padding: 0.45rem 0.9rem;
+
+  border-radius: 999px;
+
+  font-size: 0.82rem;
+
+  font-weight: 600;
+}
+
+.cp-pending {
+  background: #fff7e6;
+  color: #b26a00;
+}
+
+.cp-approved {
+  background: #e7f8ef;
+  color: #18864b;
+}
+
+.cp-completed {
+  background: #e8f7f6;
+  color: #0f766e;
+}
+
+.cp-cancelled {
+  background: #fdecec;
+  color: #b42318;
+}
+
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 991.98px) {
+
+  .cp-shell:has(.cp-navbar) {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .cp-navbar {
+    border-radius: 22px;
+  }
+
+  .cp-navbar .navbar-collapse {
+    padding: 0.75rem 0.25rem 0.5rem;
+  }
+
+  .cp-navbar .navbar-nav {
+    margin-bottom: 0.75rem !important;
+  }
+
+  .cp-user-dropdown {
+    margin-top: 0.25rem;
+  }
+
+  .cp-user-menu {
+    position: absolute !important;
+  }
+}
+
+
+@media (max-width: 767.98px) {
+
+  section {
+    padding: 3rem 0;
+  }
+
+  .cp-auth-form {
+    padding: 2rem 1.5rem;
+  }
+
+  .cp-booking-form-card {
+    padding: 1.5rem;
+  }
+
+  .cp-navbar {
+    border-radius: 22px;
+  }
+}

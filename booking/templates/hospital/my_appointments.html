@@ -1,0 +1,181 @@
+{% extends "hospital/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container cp-shell py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-5">
+
+        <div>
+            <h2 class="fw-bold mb-1">My Appointments</h2>
+            <p class="text-muted-cp mb-0">
+                View and manage your upcoming appointments.
+            </p>
+        </div>
+
+        <a href="{% url 'appointment' %}" class="btn btn-cp-primary">
+            <i class="bi bi-plus-circle me-2"></i>
+            Book Appointment
+        </a>
+
+    </div>
+
+    {% if appointments %}
+
+    <div class="row g-4">
+
+        {% for appointment in appointments %}
+
+        <div class="col-lg-6 col-xl-4">
+
+            <div class="card cp-card h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+
+                        <div>
+
+                            <h5 class="fw-bold mb-1">
+
+                                <i class="bi bi-person-badge-fill cp-icon"></i>
+
+                                {{ appointment.doctor.full_name }}
+
+                            </h5>
+
+                            <p class="text-muted-cp mb-0">
+
+                                {{ appointment.doctor.department.name }}
+
+                            </p>
+
+                        </div>
+
+                        {% if appointment.status == "pending" %}
+                            <span class="cp-badge cp-pending">
+                                Pending
+                            </span>
+
+                        {% elif appointment.status == "approved" %}
+                            <span class="cp-badge cp-approved">
+                                Approved
+                            </span>
+
+                        {% elif appointment.status == "completed" %}
+                            <span class="cp-badge cp-completed">
+                                Completed
+                            </span>
+
+                        {% else %}
+                            <span class="cp-badge cp-cancelled">
+                                Cancelled
+                            </span>
+                        {% endif %}
+
+                    </div>
+
+                    <hr>
+
+                    <p class="mb-3">
+
+                        <i class="bi bi-calendar-event cp-icon"></i>
+
+                        {{ appointment.appointment_date }}
+
+                    </p>
+
+                    <p class="mb-3">
+
+                        <i class="bi bi-clock cp-icon"></i>
+
+                        {{ appointment.get_appointment_time_display }}
+
+                    </p>
+
+                    <p class="mb-4">
+
+                        <i class="bi bi-clipboard2-pulse cp-icon"></i>
+
+                        {{ appointment.get_visit_type_display }}
+
+                    </p>
+
+                    {% if appointment.reason %}
+
+                    <div class="rounded-4 p-3 mb-4" style="background:#f8fbfb;">
+
+                        <small class="text-muted-cp d-block mb-1">
+
+                            Reason for Visit
+
+                        </small>
+
+                        {{ appointment.reason }}
+
+                    </div>
+
+                    {% endif %}
+
+                    {% if appointment.status == "pending" %}
+
+                    <div class="d-grid">
+
+                        <form method="POST" action="{% url 'cancel_appointment' appointment.id %}">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-outline-danger">
+        <i class="bi bi-x-circle me-2"></i>
+        Cancel Appointment
+    </button>
+</form>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="card cp-card">
+
+        <div class="card-body text-center py-5">
+
+            <i class="bi bi-calendar2-x display-3 text-teal"></i>
+
+            <h3 class="mt-4 mb-2">
+
+                No Appointments Yet
+
+            </h3>
+
+            <p class="text-muted-cp mb-4">
+                You haven't booked any appointments.
+
+            </p>
+
+            <a href="{% url 'appointment' %}"
+
+               class="btn btn-cp-primary">
+
+                Book Your First Appointment
+
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,756 @@
+{% extends "hospital/base.html" %}
+{% load static %}
+{% block content %}
+
+<!-- ===================== HERO ===================== -->
+<div class="container cp-shell mt-4">
+  <div class="cp-hero p-4 p-md-5">
+
+    <div class="row align-items-center g-4">
+
+      <div class="col-lg-6 cp-hero-copy">
+
+        <span class="cp-eyebrow">
+          <i class="bi bi-shield-check"></i>
+          Trusted by 40,000+ patients
+        </span>
+
+        <h1>Your Health,<br>Our Priority</h1>
+
+        <p class="text-muted-cp fs-5 mt-3 mb-4" style="max-width: 460px;">
+          Compassionate care for you and your family — from routine check-ups
+          to specialist treatment, all in one place.
+        </p>
+
+        <div class="d-flex gap-3 flex-wrap">
+
+          <a href="{% url 'appointment' %}" class="btn btn-cp-primary">
+            Book Now
+            <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+
+          <a href="{% url 'home' %}#departments" class="btn btn-cp-outline">
+            Explore Departments
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="col-lg-6">
+
+        <div class="rounded-4 overflow-hidden" style="max-height: 380px;">
+
+          <img
+            src="{% static 'img/hero.jpg' %}"
+            alt="Doctor consulting with a patient"
+            class="cp-hero-img"
+            style="max-height:380px; border-radius:20px;"
+          >
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================== FLOATING BOOKING BAR ===================== -->
+
+    <div class="cp-booking-bar mt-4">
+
+      <form
+        class="row gy-3 gx-3 align-items-end"
+        action="{% url 'appointment' %}"
+        method="get"
+      >
+
+        <div class="col-12 col-md-3">
+
+          <label
+            for="heroDepartment"
+            class="form-label mb-1 d-block"
+          >
+            Department
+          </label>
+
+          <select
+            id="heroDepartment"
+            name="department"
+            class="form-select"
+          >
+
+            <option value="" selected>
+              Department
+            </option>
+
+            <option value="cardiology">
+              Cardiology
+            </option>
+
+            <option value="pediatric">
+              Pediatric Department
+            </option>
+
+            <option value="emergency">
+              Emergency Care
+            </option>
+
+            <option value="dermatology">
+              Dermatology
+            </option>
+
+            <option value="orthopedics">
+              Orthopedics
+            </option>
+
+            <option value="neurology">
+              Neurology
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="col-12 col-md-3">
+
+          <label
+            for="heroDoctor"
+            class="form-label mb-1 d-block"
+          >
+            Doctor
+          </label>
+
+          <select
+            id="heroDoctor"
+            name="doctor"
+            class="form-select"
+          >
+
+            <option value="" selected>
+              Any doctor
+            </option>
+
+            <option>
+              Dr. Marcus Ellery
+            </option>
+
+            <option>
+              Dr. Sofia Alden
+            </option>
+
+            <option>
+              Dr. Lena Kowalski
+            </option>
+
+            <option>
+              Dr. Aisha Rahman
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="col-12 col-md-3">
+
+          <label
+            for="heroDate"
+            class="form-label mb-1 d-block"
+          >
+            Date
+          </label>
+
+          <input
+            type="date"
+            id="heroDate"
+            name="date"
+            class="form-control"
+          >
+
+        </div>
+
+
+        <div class="col-12 col-md-3 d-grid">
+
+          <button
+            type="submit"
+            class="btn btn-cp-primary py-2"
+          >
+            Book Now
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ===================== DEPARTMENTS ===================== -->
+
+<section id="departments">
+
+  <div class="container cp-shell">
+
+    <div class="text-center mb-5">
+
+      <div class="cp-section-eyebrow mb-2">
+        What we treat
+      </div>
+
+      <h2 class="cp-section-title">
+        Our Departments
+      </h2>
+
+    </div>
+
+
+    <div class="row g-4">
+
+      <div class="col-6 col-md-4 col-lg-2">
+
+        <div class="cp-dept-card">
+
+          <div class="cp-dept-icon">
+            <i class="bi bi-truck"></i>
+          </div>
+
+          <h5>
+            Emergency Care
+          </h5>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-6 col-md-4 col-lg-2">
+
+        <div class="cp-dept-card">
+
+          <div class="cp-dept-icon">
+            <i class="bi bi-emoji-smile"></i>
+          </div>
+
+          <h5>
+            Pediatric Department
+          </h5>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-6 col-md-4 col-lg-2">
+
+        <div class="cp-dept-card">
+
+          <div class="cp-dept-icon">
+            <i class="bi bi-heart-pulse"></i>
+          </div>
+
+          <h5>
+            Cardiology
+          </h5>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-6 col-md-4 col-lg-2">
+
+        <div class="cp-dept-card">
+
+          <div class="cp-dept-icon">
+            <i class="bi bi-bandaid"></i>
+          </div>
+
+          <h5>
+            Dermatology
+          </h5>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-6 col-md-4 col-lg-2">
+
+        <div class="cp-dept-card">
+
+          <div class="cp-dept-icon">
+            <i class="bi bi-person-wheelchair"></i>
+          </div>
+
+          <h5>
+            Orthopedics
+          </h5>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-6 col-md-4 col-lg-2">
+
+        <div class="cp-dept-card">
+
+          <div class="cp-dept-icon">
+            <i class="bi bi-activity"></i>
+          </div>
+
+          <h5>
+            Neurology
+          </h5>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ===================== FEATURED SERVICES ===================== -->
+
+<section id="services">
+
+  <div class="container cp-shell">
+
+    <div class="text-center mb-5">
+
+      <div class="cp-section-eyebrow mb-2">
+        How we help
+      </div>
+
+      <h2 class="cp-section-title">
+        Featured Services
+      </h2>
+
+    </div>
+
+
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-4">
+
+        <div class="cp-service-card">
+
+          <img
+            src="{% static 'img/scan.jpg' %}"
+            alt="MRI diagnostic machine"
+          >
+
+          <div class="cp-service-body">
+
+            <h5>
+              Advanced Diagnostics
+            </h5>
+
+            <p class="text-muted-cp">
+              Precise imaging and lab testing powered by the latest medical
+              technology.
+            </p>
+
+            <a
+              href="{% url 'appointment' %}"
+              class="text-teal fw-semibold small"
+            >
+              Book a scan
+              <i class="bi bi-arrow-right"></i>
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-md-6 col-lg-4">
+
+        <div class="cp-service-card">
+
+          <img
+            src="{% static 'img/surgery.png' %}"
+            alt="Operating room"
+          >
+
+          <div class="cp-service-body">
+
+            <h5>
+              Specialized Surgeries
+            </h5>
+
+            <p class="text-muted-cp">
+              Skilled surgical teams supported by modern equipment and full
+              aftercare.
+            </p>
+
+            <a
+              href="{% url 'appointment' %}"
+              class="text-teal fw-semibold small"
+            >
+              Consult a surgeon
+              <i class="bi bi-arrow-right"></i>
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-md-6 col-lg-4">
+
+        <div class="cp-service-card">
+
+          <img
+            src="{% static 'img/pharmacy.png' %}"
+            alt="Pharmacy counter"
+          >
+
+          <div class="cp-service-body">
+
+            <h5>
+              Pharmacy &amp; Prescriptions
+            </h5>
+
+            <p class="text-muted-cp">
+              On-site pharmacy with same-day prescription fulfillment for
+              patients.
+            </p>
+
+            <a
+              href="{% url 'appointment' %}"
+              class="text-teal fw-semibold small"
+            >
+              Refill a prescription
+              <i class="bi bi-arrow-right"></i>
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ===================== DOCTORS ===================== -->
+
+<section id="doctors">
+
+  <div class="container cp-shell">
+
+    <div class="text-center mb-5">
+
+      <div class="cp-section-eyebrow mb-2">
+        Meet the team
+      </div>
+
+      <h2 class="cp-section-title">
+        Our Specialists
+      </h2>
+
+    </div>
+
+
+    <div class="row g-4">
+
+      <div class="col-sm-6 col-lg-3">
+
+        <div class="cp-doctor-card">
+
+          <img
+            src="{% static 'img/doc1.jpg' %}"
+            alt="Portrait of Dr. Marcus Ellery"
+          >
+
+          <div class="cp-doctor-body">
+
+            <span class="cp-doctor-tag">
+              Cardiology
+            </span>
+
+            <h5 class="mb-1">
+              Dr. Marcus Ellery
+            </h5>
+
+            <p class="text-muted-cp small mb-2">
+              14 years experience
+            </p>
+
+            <a
+              href="{% url 'appointment' %}"
+              class="btn btn-cp-outline btn-sm w-100"
+            >
+              Book
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-sm-6 col-lg-3">
+
+        <div class="cp-doctor-card">
+
+          <img
+            src="{% static 'img/doc4.png' %}"
+            alt="Portrait of Dr. Sofia Alden"
+          >
+
+          <div class="cp-doctor-body">
+
+            <span class="cp-doctor-tag">
+              Pediatrics
+            </span>
+
+            <h5 class="mb-1">
+              Dr. Sofia Alden
+            </h5>
+
+            <p class="text-muted-cp small mb-2">
+              9 years experience
+            </p>
+
+            <a
+              href="{% url 'appointment' %}"
+              class="btn btn-cp-outline btn-sm w-100"
+            >
+              Book
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-sm-6 col-lg-3">
+
+        <div class="cp-doctor-card">
+
+          <img
+            src="{% static 'img/doc2.png' %}"
+            alt="Portrait of Dr. Martin"
+          >
+
+          <div class="cp-doctor-body">
+
+            <span class="cp-doctor-tag">
+              Emergency Care
+            </span>
+
+            <h5 class="mb-1">
+              Dr. Martin
+            </h5>
+
+            <p class="text-muted-cp small mb-2">
+              11 years experience
+            </p>
+
+            <a
+              href="{% url 'appointment' %}"
+              class="btn btn-cp-outline btn-sm w-100"
+            >
+              Book
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-sm-6 col-lg-3">
+
+        <div class="cp-doctor-card">
+
+          <img
+            src="{% static 'img/doc3.png' %}"
+            alt="Portrait of Dr. Aisha Rahman"
+          >
+
+          <div class="cp-doctor-body">
+
+            <span class="cp-doctor-tag">
+              Dermatology
+            </span>
+
+            <h5 class="mb-1">
+              Dr. Aisha Rahman
+            </h5>
+
+            <p class="text-muted-cp small mb-2">
+              7 years experience
+            </p>
+
+            <a
+              href="{% url 'appointment' %}"
+              class="btn btn-cp-outline btn-sm w-100"
+            >
+              Book
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ===================== STATS ===================== -->
+
+<section>
+
+  <div class="container cp-shell">
+
+    <div class="row g-3 g-md-4">
+
+      <div class="col-6 col-md-3">
+
+        <div class="cp-stat-card">
+
+          <div class="cp-stat-num">
+            40k+
+          </div>
+
+          <div class="text-muted-cp small">
+            Patients cared for
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-6 col-md-3">
+
+        <div class="cp-stat-card">
+
+          <div class="cp-stat-num">
+            120+
+          </div>
+
+          <div class="text-muted-cp small">
+            Specialist doctors
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-6 col-md-3">
+
+        <div class="cp-stat-card">
+
+          <div class="cp-stat-num">
+            24/7
+          </div>
+
+          <div class="text-muted-cp small">
+            Emergency support
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-6 col-md-3">
+
+        <div class="cp-stat-card">
+
+          <div class="cp-stat-num">
+            98%
+          </div>
+
+          <div class="text-muted-cp small">
+            Satisfaction rate
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ===================== CTA ===================== -->
+
+<section id="contact">
+
+  <div class="container cp-shell">
+
+    <div class="cp-booking-hero text-center">
+
+      <h2 class="text-white cp-section-title">
+        Ready when you are
+      </h2>
+
+      <p
+        class="mb-4"
+        style="opacity:0.9; max-width:540px; margin-inline:auto;"
+      >
+        Book an appointment in under two minutes, or create an account to
+        manage visits, prescriptions and reminders in one place.
+      </p>
+
+      <div class="d-flex gap-3 justify-content-center flex-wrap">
+
+        <a
+          href="{% url 'appointment' %}"
+          class="btn btn-light fw-semibold rounded-pill px-4"
+        >
+          Book Appointment
+        </a>
+
+        <a
+          href="{% url 'signup' %}"
+          class="btn btn-outline-light fw-semibold rounded-pill px-4"
+        >
+          Create Account
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+{% endblock %}

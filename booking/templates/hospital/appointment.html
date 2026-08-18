@@ -1,0 +1,183 @@
+{% extends "hospital/base.html" %}
+{% load static %}
+{% block content %}
+<!-- ===================== PAGE HEADER ===================== -->
+<div class="container cp-shell mt-4">
+  <div class="cp-booking-hero">
+    <div class="row align-items-center g-3">
+      <div class="col-lg-8">
+        <span class="cp-eyebrow" style="background:rgba(255,255,255,0.18); color:#fff;"><i class="bi bi-calendar-check"></i> Appointments</span>
+        <h1 class="text-white mb-2" style="font-size:clamp(1.8rem,3vw,2.5rem);">Book Your Appointment</h1>
+        <p class="mb-0" style="opacity:0.9;">Pick a department, choose a doctor, and find a time that works for you. It takes less than two minutes.</p>
+      </div>
+      <div class="col-lg-4 text-lg-end">
+        <i class="bi bi-clipboard2-pulse" style="font-size:4.5rem; opacity:0.5;"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== BOOKING FORM ===================== -->
+<section>
+  <div class="container cp-shell">
+    <div class="row g-4">
+
+      <!-- Form -->
+      <div class="col-lg-8">
+        <div class="cp-booking-form-card">
+
+          <div class="alert alert-success d-none cp-form-success" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>Appointment request submitted. This is a front-end demo, so no data was actually sent — a real booking would show a confirmation email next.
+          </div>
+
+          {% if messages %}
+          {% for message in messages %}
+         <div class="alert {% if message.tags == 'error' %} alert-danger{% else %}alert-{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="close">
+            </button>
+         </div>
+          {% endfor %}
+          {% endif %}
+
+          <form method="POST"> <!--class="needs-validation" novalidate-->
+            {% csrf_token %}
+
+            <!-- Step 1 -->
+            <div class="mb-4">
+              <h5 class="d-flex align-items-center mb-3"><span class="cp-step-badge">1</span> Choose department &amp; doctor</h5>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="bookDepartment" class="form-label">Department</label>
+                  <select id="bookDepartment" class="form-select" name="department" required>
+                    <option value="" selected disabled>Select a department</option>
+                   {% for department in departments %}
+                      <option value="{{ department.id }}">
+                       {{ department.name }}
+                      </option>
+                   {% endfor %}
+                  </select>
+                  <div class="invalid-feedback">Please choose a department.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="bookDoctor" class="form-label">Doctor</label>
+                  <select id="bookDoctor" class="form-select" name="doctor" required>
+                    <option value="" selected disabled>Choose a department first</option>
+                    {% for doctor in doctors %}
+                      <option 
+                        value="{{ doctor.id }}"
+                        data-department="{{ doctor.department.id }}">
+                        {{ doctor.full_name }}
+                      </option>
+                    {% endfor %}
+                  </select>
+                  <div class="invalid-feedback">Please choose a doctor.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="mb-4">
+              <h5 class="d-flex align-items-center mb-3"><span class="cp-step-badge">2</span> Pick a date &amp; time</h5>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="bookDate" class="form-label">Preferred date</label>
+                  <input type="date" id="bookDate" type="date" name="appointment_date" class="form-control" required>
+                  <div class="invalid-feedback">Please choose a date.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="bookTime" class="form-label">Preferred time</label>
+                  <input type="text" id="bookTime" type="time" name="appointment_time" class="form-control" placeholder="Select a time slot below" readonly required>
+                  <div class="invalid-feedback">Please select a time slot.</div>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-2 mt-3">
+                <button type="button" class="btn btn-cp-outline btn-sm cp-time-slot" data-time="09:00">9:00 AM</button>
+                <button type="button" class="btn btn-cp-outline btn-sm cp-time-slot" data-time="10:30">10:30 AM</button>
+                <button type="button" class="btn btn-cp-outline btn-sm cp-time-slot" data-time="12:00">12:00 PM</button>
+                <button type="button" class="btn btn-cp-outline btn-sm cp-time-slot" data-time="14:00">2:00 PM</button>
+                <button type="button" class="btn btn-cp-outline btn-sm cp-time-slot" data-time="15:30">3:30 PM</button>
+                <button type="button" class="btn btn-cp-outline btn-sm cp-time-slot" data-time="17:00">5:00 PM</button>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="mb-4">
+              <h5 class="d-flex align-items-center mb-3"><span class="cp-step-badge">3</span> Your details</h5>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="bookName" class="form-label">Full name</label>
+                  <input type="text" id="bookName" type="text" name="patient_name" class="form-control" placeholder="Jordan Smith" required>
+                  <div class="invalid-feedback">Please enter your name.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="bookEmail" class="form-label">Email address</label>
+                  <input type="email" id="bookEmail" type="email" name="email" class="form-control" placeholder="you@example.com" required>
+                  <div class="invalid-feedback">Please enter a valid email.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="bookPhone" class="form-label">Phone number</label>
+                  <input type="tel" id="bookPhone" type="text" name="phone" class="form-control" placeholder="(555) 019-2834" required>
+                  <div class="invalid-feedback">Please enter a phone number.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="bookVisitType" class="form-label">Visit type</label>
+                  <select id="bookVisitType" name="visit_type" class="form-select" required>
+                    <option value="" selected disabled>Select visit type</option>
+                    <option value="newpatient">New patient</option>
+                    <option value="followup">Follow-up</option>
+                    <option value="telehealth">Telehealth</option>
+                    <option value="checkup">Cheak-up</option>
+                    <option value="emergency">Emergency</option>
+                  </select>
+                  <div class="invalid-feedback">Please choose a visit type.</div>
+                </div>
+                <div class="col-12">
+                  <label for="bookNotes" class="form-label">Reason for visit <span class="text-muted-cp fw-normal">(optional)</span></label>
+                  <textarea id="bookNotes" name="reason" class="form-control" rows="3" placeholder="Briefly describe your symptoms or reason for the visit"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-check mb-4">
+              <input class="form-check-input" type="checkbox" id="bookConsent" required>
+              <label class="form-check-label small text-muted-cp" for="bookConsent">
+                I consent to being contacted by CarePlus Medical to confirm this appointment.
+              </label>
+              <div class="invalid-feedback">Consent is required to book.</div>
+            </div>
+            <button type="submit" class="btn btn-cp-primary w-100 py-2">Confirm Appointment</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Summary sidebar -->
+      <div class="col-lg-4">
+        <div class="cp-summary-card">
+          <h5 class="mb-3">Appointment Summary</h5>
+          <div class="cp-summary-row"><span class="text-muted-cp">Department</span><span id="sumDepartment" class="fw-semibold">—</span></div>
+          <div class="cp-summary-row"><span class="text-muted-cp">Doctor</span><span id="sumDoctor" class="fw-semibold">—</span></div>
+          <div class="cp-summary-row"><span class="text-muted-cp">Date</span><span id="sumDate" class="fw-semibold">—</span></div>
+          <div class="cp-summary-row"><span class="text-muted-cp">Time</span><span id="sumTime" class="fw-semibold">—</span></div>
+           <div class="cp-summary-row"><span class="text-muted-cp">Visit Type:</span><span id="sumVisitType" class="fw-semibold">—</span></div>
+          <hr class="my-3">
+          <p class="small text-muted-cp mb-0"><i class="bi bi-info-circle me-1"></i>You'll receive a confirmation by email once your appointment is booked. Cancellations are free up to 24 hours before your visit.</p>
+        </div>
+
+        <div class="cp-summary-card mt-4 text-center">
+          <i class="bi bi-headset fs-2 text-teal mb-2 d-block"></i>
+          <h6 class="mb-1">Need help booking?</h6>
+          <p class="small text-muted-cp mb-2">Our support team is available 24/7.</p>
+          <a href="tel:5550192834" class="fw-semibold text-teal">(555) 019-2834</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}
